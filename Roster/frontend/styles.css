@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme static {
+  --color-background: #17181c;
+  --color-foreground: #f6f6f8;
+  --color-card: #16171a;
+  --color-card-foreground: #f5f6fa;
+  --color-primary: #f6f6f8;
+  --color-primary-foreground: #121216;
+  --color-muted: #24252b;
+  --color-muted-foreground: #a9acb8;
+  --color-accent: #2b2c32;
+  --color-accent-foreground: #fff;
+  --color-secondary: #2b2c32;
+  --color-secondary-foreground: #fbfbff;
+  --color-destructive: #dc342f;
+  --color-border: #ffffff20;
+  --color-input: #ffffff30;
+  --color-ring: #b0c9ff;
+}
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  button,
+  select,
+  a {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid #84bfff;
+    outline-offset: 2px;
+  }
+}

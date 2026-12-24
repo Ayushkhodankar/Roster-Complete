@@ -1,0 +1,29 @@
+ROSTER  /  Local hiring workspace
+
+Try the Windows x64 demo
+1. Extract the entire ZIP to a folder you can write to.
+2. Open Roster-Windows and double-click Start Roster.cmd.
+3. Keep the window open. When the server starts, open this address in your browser.
+   http://127.0.0.1:8080/
+4. Select Sign in, then Try demo. No password is needed.
+5. Press Ctrl+C in the launch window to stop Roster when finished.
+
+The Windows demo includes Java. The first launch creates 32 fictional candidate
+profiles. Changes are saved locally under Roster-Windows/data. Use fictional
+data only. Creating an owner account disables Try demo for that database.
+
+Review or modify the code
+Open the Roster folder in your editor. README.md explains how to build and
+test the project on Windows, macOS and Linux with JDK 21 and Node.js 24.
+The first build requires internet access to download dependencies.
+
+Roster/frontend   React and TypeScript interface
+Roster/src        Java backend, database migrations, demo records and tests
+Roster/docs       API guide, design decisions and AI usage notes
+
+For macOS or Linux with Java 21 already installed, you can also open a terminal
+in Roster-Windows and run the following command.
+java -jar roster.jar --spring.profiles.active=demo
+
+If you share the project again, use the original ZIP to avoid sending your
+local database or account details.

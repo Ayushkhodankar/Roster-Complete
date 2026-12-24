@@ -1,0 +1,2 @@
+ALTER TABLE candidates ADD COLUMN changed_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE candidates ADD COLUMN last_action VARCHAR(48);

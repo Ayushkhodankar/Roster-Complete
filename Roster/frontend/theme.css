@@ -1,0 +1,493 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--ink);
+  border: 1px solid #ffffff38;
+  background: #15161ba6;
+  backdrop-filter: blur(16px);
+}
+.theme-toggle:hover {
+  background: #34353b;
+}
+.theme-toggle svg.lucide {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+  animation: theme-turn 0.32s ease-out;
+}
+@keyframes theme-turn {
+  from {
+    transform: rotate(-50deg) scale(0.7);
+    opacity: 0.3;
+  }
+}
+.launch-head .theme-toggle,
+.access-bar .theme-toggle {
+  margin-left: auto;
+  margin-right: 12px;
+}
+.app-tools .theme-toggle {
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+.app-tools .theme-toggle:hover {
+  background: var(--color-accent);
+}
+@media (max-width: 760px) {
+  .launch-head .theme-toggle,
+  .access-bar .theme-toggle {
+    width: 36px;
+    height: 36px;
+    margin-right: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .access-bar {
+    padding-inline: 16px;
+  }
+  .access-bar > a:last-child,
+  .launch-head .entry {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .access-bar > a:last-child svg,
+  .launch-head .entry svg {
+    display: none;
+  }
+  .appbar {
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .appbar h1 {
+    font-size: 16px;
+  }
+  .mobile-mark {
+    margin-right: 4px;
+  }
+}
+
+/* Set the palette on the document so menus and dialogs mounted in portals
+   receive the same colors as the rest of the workspace. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #17181c;
+  --back: #f7f8fb;
+  --blue: #005fc7;
+  --secondary: #606772;
+  --hair: #15223a1c;
+  --surface: #fff;
+  --soft: #eef0f4;
+  --muted-text: #4b5260;
+  --lift: 0 2px 7px #12203b08, 0 1px 2px #13243c07;
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-primary: #16171b;
+  --color-primary-foreground: #fff;
+  --color-muted: var(--soft);
+  --color-muted-foreground: var(--secondary);
+  --color-accent: #e5e8ee;
+  --color-accent-foreground: var(--ink);
+  --color-secondary: var(--soft);
+  --color-secondary-foreground: var(--ink);
+  --color-border: #dfe1e6;
+  --color-input: #c8ced8;
+  --color-ring: #226dc9;
+  :focus-visible {
+    outline-color: #1867be;
+  }
+  .theme-toggle,
+  .pause-motion,
+  .access-bar > a:last-child,
+  .launch-head .entry,
+  .ghost-edit {
+    color: var(--ink);
+    border-color: #15223a31;
+    background: #ffffffce;
+    box-shadow: 0 1px 3px #141a2609;
+  }
+  .app-tools .theme-toggle {
+    background: transparent;
+    box-shadow: none;
+  }
+  .theme-toggle:hover,
+  .pause-motion:hover,
+  .access-bar > a:last-child:hover,
+  .launch-head .entry:hover,
+  .ghost-edit:hover {
+    background: #e2e5eb;
+  }
+  .brand img,
+  .mobile-mark img,
+  .access-bar .brand img {
+    filter: none;
+  }
+  .launch,
+  .mercury {
+    --dim: #545a65;
+    --rule: #11162235;
+    background: var(--back);
+    color: var(--ink);
+    color-scheme: light;
+  }
+
+  /* Landing page */
+  .launch-head {
+    background: linear-gradient(#f7f8fbf5, #f7f8fbb0);
+  }
+  .launch-head > div,
+  .launch footer {
+    border-color: var(--hair);
+  }
+  .launch nav button,
+  .launch footer button,
+  .opening p,
+  .overline,
+  .explore,
+  .tour-steps button > span,
+  .tour-steps p,
+  .answer p,
+  .example-person small,
+  .example-note small {
+    color: var(--muted-text);
+  }
+  .launch nav button[aria-current],
+  .launch nav button:hover {
+    color: var(--ink);
+  }
+  .launch nav button:after,
+  .overline i,
+  .explore i:before,
+  .tour-steps button i {
+    background: var(--ink);
+  }
+  .explore i {
+    background: #191b2433;
+  }
+  .opening h1 span + span {
+    background-image: linear-gradient(
+      112deg,
+      #777d89,
+      #252831 26%,
+      #646977 42%,
+      #373b44 61%,
+      #707583 76%,
+      #242933
+    );
+  }
+  .launch-cta,
+  .mercury-submit,
+  .mercury-submit:before,
+  .example-stages svg.lucide {
+    background: #17181c;
+    color: white;
+  }
+  .launch-cta:hover,
+  .mercury-submit:hover:not(:disabled) {
+    box-shadow: 0 5px 28px #12192730;
+  }
+  .liquid-art:before,
+  .demo-art:before {
+    background: radial-gradient(
+      ellipse closest-side,
+      #c4c8d2,
+      #e2e5ec 46%,
+      transparent
+    );
+  }
+  .liquid-art:after {
+    background: #434a6059;
+  }
+  .orbit,
+  .text-link {
+    border-color: var(--rule);
+  }
+  .inner-orbit {
+    border-color: var(--hair);
+  }
+  .example-person,
+  .example-search,
+  .example-note,
+  .example-tags span,
+  .example-stages {
+    background: linear-gradient(135deg, #fffffffa, #f6f7fbd9);
+    border-color: #fff;
+    box-shadow:
+      0 18px 42px #121d380f,
+      0 1px 5px #141b2d0b;
+  }
+  .tour-steps button:not([aria-pressed="true"]):not(:hover) {
+    opacity: 0.83;
+  }
+  .gold {
+    color: #bf7900;
+  }
+  .finale .pool {
+    opacity: 0.28;
+  }
+
+  /* Sign-in and recruiter profile */
+  .mercury-stage {
+    background:
+      radial-gradient(ellipse at 0% 75%, #d1d5dd, transparent 35%),
+      radial-gradient(ellipse at 100% 20%, #d6dae2, transparent 40%);
+  }
+  .access-bar .brand,
+  .line-field input,
+  .line-field textarea,
+  .line-field:focus-within label,
+  .reveal:hover,
+  .access-links > *:hover,
+  .account-actions > *:hover {
+    color: var(--ink);
+  }
+  .line-field input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+  }
+  .line-field input::placeholder,
+  .line-field textarea::placeholder {
+    color: #69707c;
+  }
+  .line-field label,
+  .account-form legend,
+  .access-links,
+  .setup-note,
+  .identity-block p,
+  .account-card dt,
+  .account-actions,
+  .account-form footer {
+    color: var(--muted-text);
+  }
+  .field-glow {
+    background: #242932;
+    box-shadow: 0 0 10px #17181c3b;
+  }
+  .access-error,
+  .red {
+    color: #ae212c;
+  }
+  .profile-success {
+    color: #09623c;
+  }
+  .account-card {
+    background: linear-gradient(130deg, #ffffffef, #f6f7fbe8);
+    border-color: #fff;
+    box-shadow:
+      0 22px 68px #11162c12,
+      0 0 0 1px var(--hair);
+  }
+  .account-card dl > div {
+    border-color: var(--hair);
+  }
+  .account-bio {
+    color: #343944;
+  }
+  .avatar-choices button[aria-pressed="true"],
+  .identity-block .account-avatar {
+    outline-color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .mercury-stage:after {
+      background: linear-gradient(
+        0deg,
+        #f7f8fb10,
+        #f7f8fbf5 19%,
+        #f7f8fbcb 76%,
+        #f7f8fb00
+      );
+    }
+  }
+
+  /* Dashboard and directory */
+  .workspace {
+    background: linear-gradient(130deg, #f9fafc, #eef1f6);
+  }
+  .workspace:before,
+  .workspace:after {
+    opacity: 0.12;
+  }
+  .rail {
+    background: linear-gradient(165deg, #f0f3f8f5, #e8ecf2f2);
+  }
+  .rail-body {
+    scrollbar-color: #c0c6d0 transparent;
+  }
+  .rail h3,
+  .rail nav small,
+  .rail kbd,
+  .rail-find,
+  .rail-account svg.lucide:last-child {
+    color: var(--secondary);
+  }
+  .rail nav a,
+  .rail-recent button,
+  .side-help,
+  .rail-account,
+  .appbar > [data-slot="button"] {
+    color: #353944;
+  }
+  .rail nav small,
+  .mobile-aside > [data-slot="dialog-close"] {
+    background: #1425400a;
+  }
+  .rail .rail-find,
+  .rail .rail-account {
+    background: #ffffffcc;
+    box-shadow: var(--lift);
+  }
+  .rail.compact :is(.rail-find, .rail-account) {
+    background: transparent;
+    box-shadow: none;
+  }
+  .rail
+    :is(
+      nav a,
+      .rail-find,
+      .rail-account,
+      .rail-recent button,
+      .side-help
+    ):hover {
+    background: #111e350c;
+  }
+  .rail nav a[aria-current] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--lift);
+  }
+  .rail nav a[aria-current] small {
+    background: var(--soft);
+  }
+  .rail kbd {
+    border-color: var(--hair);
+    background: var(--surface);
+  }
+  .stage-track,
+  .pipeline [data-slot="progress"] {
+    background: #e7e9ee;
+  }
+  .appbar {
+    background: #ffffffd9;
+  }
+  .bell i {
+    border-color: white;
+    background: var(--blue);
+  }
+  .APPLIED {
+    --dot: #1872df;
+    --tone: #075bb9;
+  }
+  .SCREENING {
+    --dot: #0997a5;
+    --tone: #006c77;
+  }
+  .INTERVIEW {
+    --dot: #8853de;
+    --tone: #6734ae;
+  }
+  .OFFER {
+    --dot: #e28709;
+    --tone: #8d4c00;
+  }
+  .HIRED {
+    --dot: #16a661;
+    --tone: #00673a;
+  }
+  .REJECTED {
+    --dot: #e35552;
+    --tone: #ab2926;
+  }
+  .person [data-slot="avatar-fallback"] {
+    color: var(--tone);
+    background: var(--tint);
+  }
+  [data-slot="card"],
+  .list-panel {
+    background: #ffffffed;
+    box-shadow: var(--lift);
+  }
+  .metrics a:hover [data-slot="card"] {
+    border-color: #cbd0dc;
+    box-shadow: 0 6px 18px #14203911;
+  }
+  .metrics [data-slot="card-title"],
+  .trend-chart .recharts-legend-wrapper,
+  .record {
+    color: #424a57;
+  }
+  .trend-chart {
+    --color-added: #086cd6;
+    --color-advanced: #8048cd;
+  }
+  .trend-chart .recharts-cartesian-axis-tick-value {
+    fill: var(--secondary);
+  }
+  .range select,
+  .pager select,
+  .switch,
+  .search-box,
+  kbd,
+  .sheet > [data-slot="dialog-close"] {
+    background: var(--soft);
+    color: var(--muted-text);
+  }
+  .sort select,
+  .switch [aria-pressed="true"],
+  .action-menu,
+  select option {
+    background: white;
+    color: var(--ink);
+  }
+  .switch button {
+    color: var(--secondary);
+  }
+  .chips button {
+    background: #e7f0ff;
+    color: #045db6;
+  }
+  .chips button:last-child {
+    background: none;
+  }
+  .headings {
+    background: #f6f7f9;
+    color: var(--secondary);
+  }
+  article.record:hover,
+  .action-menu [role="menuitem"]:focus {
+    background: #f4f7fb;
+  }
+  .star svg {
+    color: #778190;
+  }
+  .star[aria-pressed="true"] svg {
+    color: #d58a00;
+  }
+  .action-menu {
+    box-shadow: 0 5px 24px #111d3924;
+  }
+  [data-slot="dialog-overlay"] {
+    background: #11192944;
+  }
+  .sheet {
+    background: #fff;
+    box-shadow: 0 25px 100px #18294d35;
+  }
+  .editor input:not([type="checkbox"]),
+  .editor select,
+  .editor textarea {
+    background: #fbfcfe;
+    border-color: #cdd2dc;
+  }
+  .editor input[aria-invalid="true"] {
+    border-color: #b12131;
+  }
+}

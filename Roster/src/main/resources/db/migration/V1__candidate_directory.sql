@@ -1,0 +1,20 @@
+CREATE TABLE candidates (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    phone VARCHAR(30) NOT NULL,
+    job_title VARCHAR(100) NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    experience INT NOT NULL CHECK (experience BETWEEN 0 AND 80),
+    stage VARCHAR(20) NOT NULL CHECK (stage IN ('APPLIED','SCREENING','INTERVIEW','OFFER','HIRED','REJECTED')),
+    skills VARCHAR(300) NOT NULL,
+    notes VARCHAR(2000) NOT NULL,
+    starred BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    version BIGINT NOT NULL DEFAULT 0
+);
+
+CREATE INDEX candidate_newest ON candidates(created_at DESC, id DESC);
+CREATE INDEX candidate_stage ON candidates(stage, created_at DESC, id DESC);
+
+CREATE TABLE app_flags (flag_name VARCHAR(50) PRIMARY KEY);
